@@ -1,0 +1,48 @@
+@use '@angular/material' as mat;
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+
+$primary:       #a04c68;
+$secondary:     #b35c7d;
+$light:         #f8e1e9;
+$dark:          #343a40;
+$success:       #6baf8c;
+$info:          #6c88b3;
+$warning:       #c9af8b;
+$danger:        #c36464; 
+$text-default:  #555;
+$headings-color: #343a40;
+
+$theme-colors: (
+  "primary":    $primary,
+  "secondary":  $secondary,
+  "success":    $success,
+  "info":       $info,
+  "warning":    $warning,
+  "danger":     $danger,
+  "light":      $light,
+  "dark":       $dark,
+  "text-default": $text-default,
+  "headings-color": $headings-color
+);
+
+@import '../node_modules/bootstrap/scss/bootstrap.scss';
+
+// Angular Material Theme
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$rose-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+

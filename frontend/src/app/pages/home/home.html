@@ -1,0 +1,84 @@
+<div class="container my-5">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section text-center p-5 mb-5 rounded shadow">
+    <h1 class="display-4 fw-bold">Carlota Godinho Cabeça</h1>
+    <p class="lead mt-3">Full-Stack Developer | Code & Creativity</p>
+
+    <h2 class="mt-5">Contact Me</h2>
+
+    <div class="d-flex justify-content-center gap-4 mt-4 flex-wrap">
+      <a href="mailto:carlotacabeca.dev@gmail.com" class="btn btn-outline-light fw-semibold px-4 py-2">
+        <i class="fas fa-envelope me-2"></i>carlotacabeca.dev&#64;gmail.com
+      </a>
+      <a href="tel:+351912014620" class="btn btn-outline-light fw-semibold px-4 py-2">
+        <i class="fas fa-phone me-2"></i>+351 912 014 620
+      </a>
+    </div>
+  </section>
+
+  <!-- BIO -->
+  <section class="mb-5">
+    <p class="lead text-muted text-center">
+      Passionate about clean code, elegant architecture, and intuitive UI/UX that delights users.
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="mb-5">
+    <h3 class="mb-3 fw-semibold border-bottom border-secondary pb-1 text-dark">Highlighted Projects</h3>
+
+    <div *ngFor="let project of projects" class="card mb-4 shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-primary">{{ project.title }}</h5>
+        <p class="card-subtitle mb-2 text-muted fst-italic">{{ project.technologies.join(', ') }}</p>
+        <ul class="text-dark ps-3">
+          <li><strong>Description:</strong> {{ project.description }}</li>
+          <li><strong>Challenges:</strong> {{ project.challenges }}</li>
+          <li><strong>Learned:</strong> {{ project.learned }}</li>
+          <li><strong>Enjoyed:</strong> {{ project.enjoyed }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH SKILLS -->
+  <section class="mb-5">
+    <h3 class="mb-3 fw-semibold border-bottom border-secondary pb-1 text-dark">Technical Skills</h3>
+
+    <div class="table-responsive rounded shadow-sm overflow-hidden">
+      <table class="table table-sm table-hover align-middle mb-0 custom-table">
+        <thead class="table-light">
+          <tr>
+            <th>Technology</th>
+            <th>Category</th>
+            <th>Proficiency</th>
+          </tr>
+        </thead>
+        <tbody class="text-dark">
+          <tr><td>Java</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-success">Advanced</span></td></tr>
+          <tr><td>Kotlin</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-warning">Intermediate</span></td></tr>
+          <tr><td>Python</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-warning">Intermediate</span></td></tr>
+          <tr><td>C/C++</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-danger">Basic</span></td></tr>
+          <tr><td>SQL (PostgreSQL)</td><td><span class="badge bg-secondary">Language/DB</span></td><td><span class="badge bg-warning">Intermediate</span></td></tr>
+          <tr><td>JavaScript</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-warning">Intermediate</span></td></tr>
+          <tr><td>HTML/CSS</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-success">Advanced</span></td></tr>
+          <tr><td>PHP</td><td><span class="badge bg-secondary">Language</span></td><td><span class="badge bg-success">Advanced</span></td></tr>
+          <tr><td>Spring Boot</td><td><span class="badge bg-secondary">Framework</span></td><td><span class="badge bg-warning">Intermediate</span></td></tr>
+          <tr><td>WordPress</td><td><span class="badge bg-secondary">Framework</span></td><td><span class="badge bg-success">Advanced</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section class="mb-5">
+    <h3 class="fw-semibold border-bottom border-secondary pb-2 text-dark">Languages</h3>
+    <ul class="language-list ps-3">
+      <li><i class="fas fa-globe-europe me-2"></i><strong>Portuguese</strong>: Native</li>
+      <li><i class="fas fa-globe-americas me-2"></i><strong>English</strong>: Upper-Intermediate</li>
+    </ul>
+  </section>
+
+
+</div>

@@ -1,0 +1,95 @@
+<div class="container my-5">
+  <h2 class="mb-4 fw-semibold border-bottom border-secondary pb-1 text-dark text-center">Make Your Request</h2>
+  <!-- Mensagem de sucesso -->
+  <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center mb-3 rounded-start" role="alert">
+    <i class="bi bi-check-circle-fill fs-4 me-2 text-success"></i>
+    <div class="fw-semibold fs-6">{{ successMessage }}</div>
+  </div>
+
+  <form [formGroup]="requestForm" (ngSubmit)="submit()" class="mb-5 border rounded-4 p-4 shadow-sm bg-white">
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <label class="form-label">Project Title</label>
+        <input formControlName="title" class="form-control" placeholder="e.g. Portfolio Website" />
+        <div *ngIf="requestForm.get('title')?.touched && requestForm.get('title')?.invalid" class="text-danger small mt-1">
+          Title is required.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Technologies</label>
+        <input formControlName="technologies" class="form-control" placeholder="e.g. Angular, Spring Boot" />
+        <div *ngIf="requestForm.get('technologies')?.touched && requestForm.get('technologies')?.invalid" class="text-danger small mt-1">
+          Technologies are required.
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Project Description</label>
+        <textarea formControlName="description" class="form-control" placeholder="Tell me more about the project..." rows="4"></textarea>
+        <div *ngIf="requestForm.get('description')?.touched && requestForm.get('description')?.invalid" class="text-danger small mt-1">
+          Description is required.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Deadline</label>
+        <input type="date" formControlName="deadline" class="form-control" [min]="minDate"/>
+        <div *ngIf="requestForm.get('deadline')?.touched && requestForm.get('deadline')?.invalid" class="text-danger small mt-1">
+          Deadline is required.
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Upload Files (optional)</label>
+        <input type="file" (change)="onFileSelected($event)" class="form-control" multiple />
+      </div>
+
+      <div class="col-12 d-flex justify-content-end">
+        <button type="submit" class="btn text-white px-4 py-2" style="background-color: #a04c68;">
+          <i class="bi bi-send me-1"></i> Submit Request
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <h2 class="my-4 fw-semibold border-bottom border-secondary pb-1 text-dark text-center">All Project Requests</h2>
+
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Search by any field...</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Search" />
+  </mat-form-field>
+
+  <div class="table-responsive rounded-3 shadow-sm">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1 w-100 bg-white rounded-3">
+
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-primary">Title</th>
+        <td mat-cell *matCellDef="let r">{{ r.title }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="technologies">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-primary">Technologies</th>
+        <td mat-cell *matCellDef="let r">{{ r.technologies }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="deadline">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-primary">Deadline</th>
+        <td mat-cell *matCellDef="let r">{{ r.deadline }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-primary">Status</th>
+        <td mat-cell *matCellDef="let r">
+          <span class="badge bg-light text-dark px-3 py-1 rounded-pill border">{{ r.status }}</span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-light"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+  </div>
+</div>

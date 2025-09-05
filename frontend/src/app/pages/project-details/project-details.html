@@ -1,0 +1,28 @@
+<div class="container mt-5" *ngIf="project">
+  <div class="card shadow-sm rounded">
+    <div class="card-body">
+      <h2 class="card-title mb-4 text-primary display-6 fw-bold">{{ project.title }}</h2>
+
+      <h5 class="card-subtitle mb-3 text-muted fs-5">Technologies Used:</h5>
+      <ul class="list-inline mb-4 fs-5">
+        <li *ngFor="let tech of project.technologies" class="list-inline-item badge custom-badge-pink text-dark me-2 mb-2 fs-6">
+          {{ tech }}
+        </li>
+      </ul>
+
+      <h5 class="mb-2 text-secondary fs-5">Description</h5>
+      <p class="card-text mb-4 fs-5">{{ project.description }}</p>
+
+      <h5 class="mb-2 text-secondary fs-5">Challenges Faced</h5>
+      <p class="card-text mb-4 fs-5">{{ project.challenges }}</p>
+
+      <h5 class="mb-2 text-secondary fs-5">What I Learned</h5>
+      <p class="card-text mb-4 fs-5">{{ project.learned }}</p>
+
+      <h5 class="mb-2 text-secondary fs-5">What I Enjoyed the Most</h5>
+      <p class="card-text mb-4 fs-5">{{ project.enjoyed }}</p>
+
+      <button class="btn btn-outline-primary mt-3 fs-5" (click)="goBack()">Back to Projects</button>
+    </div>
+  </div>
+</div>

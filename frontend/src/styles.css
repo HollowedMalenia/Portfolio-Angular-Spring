@@ -1,0 +1,29 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  flex-direction: column;
+}
+
+body { 
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+* {
+    outline: none;
+}
+
+main {
+    padding: 16px;
+}
+
+app-root {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}

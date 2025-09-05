@@ -1,0 +1,63 @@
+.my-5 {
+  margin-top: 120px !important;
+}
+
+.hero-section {
+  background: rgba(252, 211, 223, 0.2);
+  color: #343a40;
+}
+
+.card:hover {
+  transform: scale(1.01);
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.btn-light, .btn-outline-light {
+  background-color: #f3d7df !important;
+  border: none;
+  color: #343a40 !important;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+}
+
+.btn-light:hover, .btn-outline-light:hover {
+  background-color: #e4c2cd !important;
+  color: #212529 !important;
+}
+
+.custom-table {
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 1rem;
+}
+
+.table-responsive {
+  border-radius: 12px;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 0.6rem 0.75rem;
+}
+
+.badge {
+  font-size: 1rem;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+}
+
+.language-list {
+  font-size: 1rem;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0.75rem;
+}
+
+.language-list li {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+

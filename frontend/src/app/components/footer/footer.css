@@ -1,0 +1,16 @@
+.app-footer {
+  background-color: #a04c68;
+  color: white;
+  padding: 1rem 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-top: 2px solid #8a3e5a;
+}
+
+.app-footer .container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.app-footer p {
+  margin: 0.2rem 0;
+}

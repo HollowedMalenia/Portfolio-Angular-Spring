@@ -1,0 +1,23 @@
+<div class="container my-5">
+  <h2 class="mb-4 fw-bold border-bottom border-secondary pb-2 text-dark">
+    Projects I've Worked On
+  </h2>
+
+  <div class="row g-4">
+    <div *ngFor="let project of projects" class="col-md-6">
+      <div class="project-box"
+           (click)="goToDetails(project.id!)"
+           tabindex="0"
+           role="button"
+           [attr.aria-label]="'View details of ' + project.title">
+
+        <h5>{{ project.title }}</h5>
+
+        <div class="description-overlay">
+          <p>{{ project.description }}</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
